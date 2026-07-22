@@ -991,13 +991,16 @@ def chat_endpoint():
     db.commit()
     return jsonify({"reply": reply})
 
+@app.route("/", methods=["GET"])
 @app.route("/api/status", methods=["GET"])
 def status():
     return jsonify({
         "status": "healthy",
+        "service": "Finoraax AI Universal Backend",
         "gemini_api_key_configured": is_api_key_valid(),
         "openai_api_key_configured": is_openai_api_key_valid()
     })
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
